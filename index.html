@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Engineering Flash Cards</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@500;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Comic Neue', cursive;
+      background:
+        radial-gradient(circle at 15% 20%, #ffe66d 0 8px, transparent 9px),
+        radial-gradient(circle at 85% 18%, #ff6b6b 0 10px, transparent 11px),
+        radial-gradient(circle at 20% 80%, #4ecdc4 0 9px, transparent 10px),
+        radial-gradient(circle at 75% 82%, #a29bfe 0 10px, transparent 11px),
+        #fff9e8;
+      color: #252525;
+      overflow-x: hidden;
+    }
+
+    .doodle {
+      position: fixed;
+      font-size: 38px;
+      opacity: .25;
+      pointer-events: none;
+      z-index: 0;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .d1 { top: 8%; left: 5%; }
+    .d2 { top: 18%; right: 7%; animation-delay: .5s; }
+    .d3 { bottom: 12%; left: 8%; animation-delay: 1s; }
+    .d4 { bottom: 16%; right: 8%; animation-delay: 1.5s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-12px) rotate(5deg); }
+    }
+
+    .app {
+      width: min(1100px, 94%);
+      margin: 0 auto;
+      padding: 26px 0 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      background: #fff;
+      border: 4px solid #222;
+      border-radius: 28px;
+      padding: 18px;
+      box-shadow: 8px 8px 0 #222;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .title h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1;
+    }
+
+    .title p {
+      margin-top: 8px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: #ffe66d;
+      border: 3px solid #222;
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-weight: 700;
+      box-shadow: 4px 4px 0 #222;
+    }
+
+    .game-area {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card-wrap {
+      perspective: 1200px;
+    }
+
+    .flashcard {
+      height: 430px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform .55s ease;
+      cursor: pointer;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: #fff;
+      border: 5px solid #222;
+      border-radius: 34px;
+      box-shadow: 10px 10px 0 #222;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .face::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      width: 80px;
+      height: 80px;
+      border: 4px dashed #222;
+      border-radius: 50%;
+      opacity: .12;
+    }
+
+    .front {
+      background: linear-gradient(135deg, #ffffff 0%, #e8f8ff 100%);
+    }
+
+    .back {
+      background: linear-gradient(135deg, #ffffff 0%, #eaffd0 100%);
+      transform: rotateY(180deg);
+    }
+
+    .label {
+      align-self: flex-start;
+      border: 3px solid #222;
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: #ff6b6b;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 3px 3px 0 #222;
+    }
+
+    .back .label {
+      background: #2ecc71;
+    }
+
+    .card-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(24px, 3.2vw, 38px);
+      line-height: 1.25;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .hint {
+      text-align: center;
+      font-weight: 700;
+      font-size: 17px;
+      opacity: .75;
+    }
+
+    .controls {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      border: 3px solid #222;
+      background: #fff;
+      color: #222;
+      border-radius: 18px;
+      padding: 12px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 5px 5px 0 #222;
+      cursor: pointer;
+      transition: .15s;
+    }
+
+    button:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 #222;
+    }
+
+    button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #222;
+    }
+
+    .primary { background: #4ecdc4; }
+    .success { background: #95e06c; }
+    .danger { background: #ff8b94; }
+    .warning { background: #ffe66d; }
+
+    .side {
+      background: #fff;
+      border: 4px solid #222;
+      border-radius: 28px;
+      box-shadow: 8px 8px 0 #222;
+      padding: 20px;
+    }
+
+    .side h2 {
+      font-family: 'Fredoka', sans-serif;
+      margin-bottom: 12px;
+    }
+
+    .progress-box {
+      margin: 14px 0 18px;
+    }
+
+    .bar {
+      width: 100%;
+      height: 24px;
+      border: 3px solid #222;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: repeating-linear-gradient(45deg, #4ecdc4, #4ecdc4 10px, #6fffe9 10px, #6fffe9 20px);
+      transition: width .25s ease;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .mini {
+      border: 3px solid #222;
+      border-radius: 18px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 700;
+      background: #fff9e8;
+    }
+
+    .tip {
+      margin-top: 16px;
+      padding: 14px;
+      background: #f2edff;
+      border: 3px dashed #222;
+      border-radius: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .list {
+      margin-top: 20px;
+      max-height: 230px;
+      overflow: auto;
+      border: 3px solid #222;
+      border-radius: 18px;
+      padding: 10px;
+      background: #fafafa;
+    }
+
+    .qitem {
+      padding: 9px 10px;
+      border-bottom: 2px dashed #ddd;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .qitem:hover {
+      background: #ffe66d;
+    }
+
+    .qitem.active {
+      background: #4ecdc4;
+      color: #111;
+      border-radius: 10px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 880px) {
+      .game-area {
+        grid-template-columns: 1fr;
+      }
+      .flashcard {
+        height: 470px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      header {
+        box-shadow: 5px 5px 0 #222;
+      }
+      .face {
+        padding: 22px;
+        box-shadow: 6px 6px 0 #222;
+      }
+      .card-text {
+        font-size: 24px;
+      }
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="doodle d1">☁️</div>
+  <div class="doodle d2">⭐</div>
+  <div class="doodle d3">💡</div>
+  <div class="doodle d4">🚀</div>
+
+  <main class="app">
+    <header>
+      <div class="title">
+        <h1>Web Engineering Quest</h1>
+        <p>Flip cards, collect coins, and revise faster ⚡</p>
+      </div>
+      <div class="stats">
+        <div class="pill">🃏 Card: <span id="cardNo">1</span>/<span id="totalCards">100</span></div>
+        <div class="pill">🪙 Coins: <span id="coins">0</span></div>
+        <div class="pill">🔥 Streak: <span id="streak">0</span></div>
+      </div>
+    </header>
+
+    <section class="game-area">
+      <div>
+        <div class="card-wrap">
+          <div class="flashcard" id="flashcard">
+            <div class="face front">
+              <span class="label">QUESTION</span>
+              <div class="card-text" id="questionText"></div>
+              <div class="hint">Click the card to reveal answer</div>
+            </div>
+            <div class="face back">
+              <span class="label">ANSWER</span>
+              <div class="card-text" id="answerText"></div>
+              <div class="hint">Did you know it?</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="warning" onclick="prevCard()">⬅ Previous</button>
+          <button class="primary" onclick="flipCard()">🔄 Flip</button>
+          <button class="danger" onclick="markWrong()">❌ I missed it</button>
+          <button class="success" onclick="markCorrect()">✅ I knew it</button>
+          <button class="warning" onclick="nextCard()">Next ➡</button>
+        </div>
+      </div>
+
+      <aside class="side">
+        <h2>Game Progress</h2>
+        <div class="progress-box">
+          <p><b>Completed:</b> <span id="percent">0</span>%</p>
+          <div class="bar"><div class="fill" id="fill"></div></div>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini">✅ Correct<br><span id="correct">0</span></div>
+          <div class="mini">❌ Missed<br><span id="wrong">0</span></div>
+        </div>
+
+        <div class="controls">
+          <button class="primary" onclick="shuffleCards()">🎲 Shuffle</button>
+          <button class="danger" onclick="resetGame()">♻ Reset</button>
+        </div>
+
+        <div class="tip">
+          Tip: Try to answer first, then flip the card. Press ✅ for correct and ❌ if you missed it.
+        </div>
+
+        <div class="list" id="questionList"></div>
+      </aside>
+    </section>
+
+    <footer>Made for quick Web Engineering revision ✨</footer>
+  </main>
+
+  <script>
+    const cards = [
+  {
+    "q": "Define Web Engineering.",
+    "a": "Web Engineering is the application of engineering principles to the development and maintenance of web applications."
+  },
+  {
+    "q": "Differentiate between the Internet and the World Wide Web.",
+    "a": "The Internet is the global network infrastructure, while the Web is a service that uses the Internet to access webpages."
+  },
+  {
+    "q": "What is the purpose of a web browser?",
+    "a": "A web browser retrieves, interprets, and displays web content."
+  },
+  {
+    "q": "What does HTTP stand for?",
+    "a": "HyperText Transfer Protocol."
+  },
+  {
+    "q": "What is the role of a web server?",
+    "a": "A web server stores and delivers web pages to clients."
+  },
+  {
+    "q": "Define URL and explain its components.",
+    "a": "URL stands for Uniform Resource Locator and includes protocol, domain name, path, and parameters."
+  },
+  {
+    "q": "What is HTML used for?",
+    "a": "HTML structures web content."
+  },
+  {
+    "q": "What is the difference between HTML and CSS?",
+    "a": "HTML defines structure while CSS defines presentation and styling."
+  },
+  {
+    "q": "What is JavaScript primarily used for in web applications?",
+    "a": "JavaScript adds interactivity and dynamic behavior."
+  },
+  {
+    "q": "What is the purpose of CSS?",
+    "a": "CSS controls layout, colors, fonts, and visual design."
+  },
+  {
+    "q": "Define a static website.",
+    "a": "A static website displays fixed content."
+  },
+  {
+    "q": "Define a dynamic website.",
+    "a": "A dynamic website generates content dynamically based on user interaction or database data."
+  },
+  {
+    "q": "What is a homepage?",
+    "a": "The homepage is the main entry page of a website."
+  },
+  {
+    "q": "What is a hyperlink?",
+    "a": "A hyperlink connects one resource or page to another."
+  },
+  {
+    "q": "What is the function of the <title> tag in HTML?",
+    "a": "It specifies the title shown in the browser tab."
+  },
+  {
+    "q": "What is the difference between GET and POST requests?",
+    "a": "GET retrieves data while POST sends data securely to the server."
+  },
+  {
+    "q": "Define client-side scripting.",
+    "a": "Client-side scripting runs in the user’s browser."
+  },
+  {
+    "q": "Define server-side scripting.",
+    "a": "Server-side scripting runs on the web server."
+  },
+  {
+    "q": "What is a domain name?",
+    "a": "A domain name is a human-readable address for a website."
+  },
+  {
+    "q": "What is web hosting?",
+    "a": "Web hosting provides server space and services for websites."
+  },
+  {
+    "q": "What is responsive web design?",
+    "a": "Responsive design ensures websites adapt to different screen sizes."
+  },
+  {
+    "q": "What is the purpose of the <form> tag in HTML?",
+    "a": "The <form> tag collects user input."
+  },
+  {
+    "q": "What is the role of a database in web applications?",
+    "a": "Databases store and manage application data."
+  },
+  {
+    "q": "What is a cookie in web development?",
+    "a": "Cookies store small pieces of data on the client side."
+  },
+  {
+    "q": "What is a session?",
+    "a": "A session maintains user-specific information during interactions."
+  },
+  {
+    "q": "Explain the structure of an HTML document.",
+    "a": "An HTML document includes DOCTYPE, html, head, and body sections."
+  },
+  {
+    "q": "Differentiate between inline, internal, and external CSS.",
+    "a": "Inline CSS is inside elements, internal CSS is within a style tag, and external CSS is in separate files."
+  },
+  {
+    "q": "What is the Document Object Model (DOM)?",
+    "a": "The DOM represents the structure of a webpage as objects."
+  },
+  {
+    "q": "Explain the purpose of JavaScript event handling.",
+    "a": "Event handling enables responses to user actions such as clicks."
+  },
+  {
+    "q": "What is Bootstrap and why is it used?",
+    "a": "Bootstrap is a CSS framework for responsive design."
+  },
+  {
+    "q": "What is the difference between id and class attributes in HTML?",
+    "a": "id uniquely identifies an element, while class groups multiple elements."
+  },
+  {
+    "q": "Explain the concept of semantic HTML.",
+    "a": "Semantic HTML uses meaningful tags like header and article."
+  },
+  {
+    "q": "What are APIs in web development?",
+    "a": "APIs allow communication between software systems."
+  },
+  {
+    "q": "Explain the role of AJAX in modern web applications.",
+    "a": "AJAX enables asynchronous data exchange without page reloads."
+  },
+  {
+    "q": "What is JSON and why is it widely used?",
+    "a": "JSON is a lightweight data-interchange format."
+  },
+  {
+    "q": "What is the purpose of media queries in CSS?",
+    "a": "Media queries adapt layouts for different devices."
+  },
+  {
+    "q": "Explain the concept of web accessibility.",
+    "a": "Web accessibility ensures websites are usable by people with disabilities."
+  },
+  {
+    "q": "What is SEO and why is it important?",
+    "a": "SEO improves website visibility in search engines."
+  },
+  {
+    "q": "Differentiate between frontend and backend development.",
+    "a": "Frontend handles user interfaces while backend handles server logic and databases."
+  },
+  {
+    "q": "Explain MVC architecture.",
+    "a": "MVC separates applications into Model, View, and Controller."
+  },
+  {
+    "q": "What is the purpose of version control systems such as Git?",
+    "a": "Version control tracks code changes and supports collaboration."
+  },
+  {
+    "q": "What is the role of GitHub in software development?",
+    "a": "GitHub hosts repositories and facilitates collaboration."
+  },
+  {
+    "q": "What is HTTPS and how is it different from HTTP?",
+    "a": "HTTPS uses encryption for secure communication."
+  },
+  {
+    "q": "Explain the concept of authentication.",
+    "a": "Authentication verifies user identity."
+  },
+  {
+    "q": "Explain the concept of authorization.",
+    "a": "Authorization determines user permissions."
+  },
+  {
+    "q": "What is SQL injection?",
+    "a": "SQL injection is an attack using malicious SQL queries."
+  },
+  {
+    "q": "What is Cross-Site Scripting (XSS)?",
+    "a": "XSS injects malicious scripts into webpages."
+  },
+  {
+    "q": "Explain the purpose of RESTful web services.",
+    "a": "RESTful services provide standardized web communication."
+  },
+  {
+    "q": "What is the difference between XML and JSON?",
+    "a": "XML is markup-based while JSON is lightweight and easier to parse."
+  },
+  {
+    "q": "Explain the role of a Content Management System (CMS).",
+    "a": "A CMS allows content management without extensive coding."
+  },
+  {
+    "q": "Explain the request-response cycle in a web application.",
+    "a": "The client sends a request, the server processes it, and a response is returned."
+  },
+  {
+    "q": "Compare monolithic and microservices architectures.",
+    "a": "Monolithic architecture is a single integrated system, while microservices divide applications into independent services."
+  },
+  {
+    "q": "Explain the advantages of responsive design.",
+    "a": "Responsive design improves usability across devices."
+  },
+  {
+    "q": "Describe the process of deploying a web application.",
+    "a": "Deployment involves testing, configuring servers, and publishing applications."
+  },
+  {
+    "q": "Explain how DNS works.",
+    "a": "DNS translates domain names into IP addresses."
+  },
+  {
+    "q": "Discuss the importance of caching in web applications.",
+    "a": "Caching stores frequently accessed data for faster retrieval."
+  },
+  {
+    "q": "What is load balancing and why is it used?",
+    "a": "Load balancing distributes traffic across servers."
+  },
+  {
+    "q": "Explain the concept of Single Page Applications (SPAs).",
+    "a": "SPAs dynamically update content without full page reloads."
+  },
+  {
+    "q": "Compare synchronous and asynchronous communication.",
+    "a": "Synchronous communication waits for completion while asynchronous does not."
+  },
+  {
+    "q": "What are Progressive Web Apps (PWAs)?",
+    "a": "PWAs combine web and mobile app features."
+  },
+  {
+    "q": "Explain the purpose of middleware in web frameworks.",
+    "a": "Middleware processes requests between client and server."
+  },
+  {
+    "q": "What is the significance of API rate limiting?",
+    "a": "Rate limiting prevents abuse and overload."
+  },
+  {
+    "q": "Explain Cross-Origin Resource Sharing (CORS).",
+    "a": "CORS controls cross-origin requests."
+  },
+  {
+    "q": "Discuss the importance of usability testing in web engineering.",
+    "a": "Usability testing evaluates user interaction and experience."
+  },
+  {
+    "q": "Explain the role of wireframes and prototypes.",
+    "a": "Wireframes and prototypes visualize layouts before development."
+  },
+  {
+    "q": "Discuss common web application vulnerabilities.",
+    "a": "Vulnerabilities include SQL injection, XSS, CSRF, and weak authentication."
+  },
+  {
+    "q": "Explain the importance of input validation.",
+    "a": "Input validation prevents invalid or malicious data."
+  },
+  {
+    "q": "Describe how sessions are managed in web applications.",
+    "a": "Sessions use identifiers to track users."
+  },
+  {
+    "q": "Explain the role of cookies in authentication.",
+    "a": "Cookies can store authentication tokens or session IDs."
+  },
+  {
+    "q": "Compare relational and NoSQL databases.",
+    "a": "Relational databases use tables while NoSQL databases use flexible structures."
+  },
+  {
+    "q": "Explain the importance of indexing in databases.",
+    "a": "Indexing improves query performance."
+  },
+  {
+    "q": "Discuss the role of cloud computing in web engineering.",
+    "a": "Cloud computing provides scalable infrastructure and services."
+  },
+  {
+    "q": "Explain CI/CD pipelines.",
+    "a": "CI/CD automates integration, testing, and deployment."
+  },
+  {
+    "q": "What are containerization technologies such as Docker used for?",
+    "a": "Docker packages applications with dependencies into containers."
+  },
+  {
+    "q": "Discuss ethical issues in web engineering.",
+    "a": "Ethical issues include privacy, security, accessibility, and data misuse."
+  },
+  {
+    "q": "A website takes too long to load. Identify possible causes and suggest optimization techniques.",
+    "a": "Causes include large images, poor hosting, unoptimized code, and excessive scripts. Solutions include compression, caching, CDNs, and minification."
+  },
+  {
+    "q": "Design the major components of an e-commerce web application.",
+    "a": "Components include frontend, backend, database, payment gateway, authentication, and inventory management."
+  },
+  {
+    "q": "A web application stores user passwords in plain text. Explain the risks and propose secure solutions.",
+    "a": "Risks include data theft and account compromise. Passwords should be hashed and salted."
+  },
+  {
+    "q": "A university website crashes during course registration. What scalability solutions would you recommend?",
+    "a": "Solutions include load balancing, cloud scaling, caching, and database optimization."
+  },
+  {
+    "q": "Design a responsive navigation menu for a mobile-friendly website.",
+    "a": "A responsive menu should collapse into a hamburger menu on small screens."
+  },
+  {
+    "q": "A company wants to migrate from HTTP to HTTPS. Explain the process and benefits.",
+    "a": "Obtain an SSL/TLS certificate, configure the server, redirect HTTP traffic, and update links."
+  },
+  {
+    "q": "A web application is vulnerable to SQL injection. Explain how you would secure it.",
+    "a": "Use prepared statements, parameterized queries, and input validation."
+  },
+  {
+    "q": "A team wants to implement user authentication using sessions. Explain the workflow.",
+    "a": "Users log in, the server creates a session ID, and the client stores it in a cookie."
+  },
+  {
+    "q": "Compare session-based authentication and token-based authentication.",
+    "a": "Session-based authentication stores data on the server, while token-based uses signed tokens."
+  },
+  {
+    "q": "Design a simple database schema for an online bookstore.",
+    "a": "Tables may include Books, Authors, Customers, Orders, and Payments."
+  },
+  {
+    "q": "Explain how AJAX improves user experience in modern applications.",
+    "a": "AJAX updates content dynamically without refreshing pages."
+  },
+  {
+    "q": "A client requests an accessible website for visually impaired users. What features should be included?",
+    "a": "Features include screen reader compatibility, keyboard navigation, alt text, and high contrast."
+  },
+  {
+    "q": "Explain how Git can support collaborative web development.",
+    "a": "Git enables version tracking, branching, merging, and collaboration."
+  },
+  {
+    "q": "A company wants to improve SEO for its website. Recommend practical strategies.",
+    "a": "Strategies include keyword optimization, fast loading, mobile responsiveness, and quality content."
+  },
+  {
+    "q": "Explain how responsive web design improves usability.",
+    "a": "Responsive design improves readability and navigation on all devices."
+  },
+  {
+    "q": "Design the workflow of an online examination system.",
+    "a": "Workflow includes registration, authentication, exam scheduling, question delivery, submission, and grading."
+  },
+  {
+    "q": "Explain how APIs can integrate payment gateways into web applications.",
+    "a": "APIs connect applications with external payment services securely."
+  },
+  {
+    "q": "A web application suffers from Cross-Site Scripting attacks. Explain preventive measures.",
+    "a": "Preventive measures include input sanitization, escaping output, and Content Security Policies."
+  },
+  {
+    "q": "Discuss the advantages and disadvantages of cloud hosting.",
+    "a": "Advantages include scalability and reduced infrastructure costs; disadvantages include dependency on providers and security concerns."
+  },
+  {
+    "q": "A startup wants rapid deployment and scalability. Which architecture would you recommend and why?",
+    "a": "A microservices and cloud-based architecture is suitable for scalability and rapid deployment."
+  },
+  {
+    "q": "Explain how CDNs improve website performance.",
+    "a": "CDNs distribute content geographically for faster delivery."
+  },
+  {
+    "q": "Design a secure login module for a banking application.",
+    "a": "The module should use HTTPS, password hashing, MFA, session management, and input validation."
+  },
+  {
+    "q": "Explain how microservices improve maintainability in large systems.",
+    "a": "Microservices allow independent deployment and easier maintenance."
+  },
+  {
+    "q": "A website experiences frequent downtime during traffic spikes. Recommend solutions.",
+    "a": "Use autoscaling, load balancing, caching, and distributed infrastructure."
+  },
+  {
+    "q": "Discuss future trends in Web Engineering.",
+    "a": "Trends include AI integration, PWAs, serverless computing, Web3, IoT integration, and enhanced cybersecurity."
+  }
+];
+
+    let current = 0;
+    let coins = 0;
+    let streak = 0;
+    let correct = 0;
+    let wrong = 0;
+    let answered = new Set();
+
+    const flashcard = document.getElementById("flashcard");
+    const questionText = document.getElementById("questionText");
+    const answerText = document.getElementById("answerText");
+    const cardNo = document.getElementById("cardNo");
+    const totalCards = document.getElementById("totalCards");
+    const coinsEl = document.getElementById("coins");
+    const streakEl = document.getElementById("streak");
+    const correctEl = document.getElementById("correct");
+    const wrongEl = document.getElementById("wrong");
+    const fill = document.getElementById("fill");
+    const percent = document.getElementById("percent");
+    const questionList = document.getElementById("questionList");
+
+    totalCards.textContent = cards.length;
+
+    function renderCard() {
+      flashcard.classList.remove("flipped");
+      questionText.textContent = cards[current].q;
+      answerText.textContent = cards[current].a;
+      cardNo.textContent = current + 1;
+      updateProgress();
+      renderList();
+    }
+
+    function flipCard() {
+      flashcard.classList.toggle("flipped");
+    }
+
+    flashcard.addEventListener("click", flipCard);
+
+    function nextCard() {
+      current = (current + 1) % cards.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      current = (current - 1 + cards.length) % cards.length;
+      renderCard();
+    }
+
+    function markCorrect() {
+      if (!answered.has(current)) {
+        correct++;
+        coins += 10;
+        streak++;
+        answered.add(current);
+      } else {
+        coins += 2;
+      }
+      updateProgress();
+      setTimeout(nextCard, 250);
+    }
+
+    function markWrong() {
+      if (!answered.has(current)) {
+        wrong++;
+        streak = 0;
+        answered.add(current);
+      }
+      updateProgress();
+      setTimeout(nextCard, 250);
+    }
+
+    function updateProgress() {
+      coinsEl.textContent = coins;
+      streakEl.textContent = streak;
+      correctEl.textContent = correct;
+      wrongEl.textContent = wrong;
+      const done = answered.size;
+      const p = Math.round((done / cards.length) * 100);
+      fill.style.width = p + "%";
+      percent.textContent = p;
+    }
+
+    function shuffleCards() {
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+      }
+      current = 0;
+      answered.clear();
+      correct = 0;
+      wrong = 0;
+      coins = 0;
+      streak = 0;
+      renderCard();
+    }
+
+    function resetGame() {
+      current = 0;
+      coins = 0;
+      streak = 0;
+      correct = 0;
+      wrong = 0;
+      answered.clear();
+      renderCard();
+    }
+
+    function renderList() {
+      questionList.innerHTML = "";
+      cards.forEach((card, index) => {
+        const div = document.createElement("div");
+        div.className = "qitem" + (index === current ? " active" : "");
+        div.textContent = (index + 1) + ". " + card.q;
+        div.onclick = () => {
+          current = index;
+          renderCard();
+        };
+        questionList.appendChild(div);
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") nextCard();
+      if (e.key === "ArrowLeft") prevCard();
+      if (e.key === " ") flipCard();
+      if (e.key.toLowerCase() === "c") markCorrect();
+      if (e.key.toLowerCase() === "x") markWrong();
+    });
+
+    renderCard();
+  </script>
+</body>
+</html>
