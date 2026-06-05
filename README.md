@@ -1,142 +1,95 @@
-# 🚀 Web Engineering Quest - Flash Card Edition
+# Web Engineering Quest - Flash Card Edition
 
-## 🎮 Level Up Your Web Engineering Skills!
+## Study companion for web engineering course revision :-D
 
-Welcome to **Web Engineering Quest** — the ultimate flash card game for crushing your Web Engineering course revision! 🎯
-
-Are you ready to battle through JavaScript concepts, HTML challenges, CSS puzzles, and HTTP mysteries? This is your new best friend for acing exams and impressing your professor! 
+A lightweight, vanilla web-based flash card system for memorizing core web concepts. Active recall + spaced repetition = better retention. :/
 
 ---
 
-## ✨ What's Inside?
+## What's Here
 
-### 🃏 Flash Cards That Don't Suck
-- **Bite-sized concepts** — Perfect for quick brain dumps before exams
-- **Multiple categories** — HTML, CSS, JavaScript, Web APIs, and more
-- **Instant feedback** — Know right away if you're a web wizard or need practice
-- **Progress tracking** — Watch yourself level up! 📊
-
-### 🎨 Features
-- 🌈 **Colorful & Fun Interface** — Learning should be joyful!
-- 📱 **Mobile Friendly** — Study on the go (bus, coffee shop, bathroom 🚽)
-- ⚡ **Lightning Fast** — No waiting, just learning
-- 🎯 **Smart Card Shuffling** — Keeps your brain sharp with randomization
-- 💾 **Local Progress Saving** — Your progress follows you everywhere
+- **Flash Cards** - Bite-sized Q&A on HTML, CSS, JavaScript, Web APIs
+- **Client-side Storage** - Progress persists in localStorage
+- **Responsive Design** - Works on desktop and mobile
+- **No Dependencies** - Pure HTML5, CSS3, Vanilla JS
+- **Fast** - Instant feedback, no network calls
 
 ---
 
-## 🏃 Quick Start
-
-1. **Clone or open** this repo
-2. **Open `index.html`** in your browser (no server needed!)
-3. **Start clicking cards** and test your knowledge
-4. **Celebrate** when you get them all right! 🎉
+## Getting Started
 
 ```bash
-# Super simple!
+# Open in browser - no build step needed
 open index.html
-# Or just double-click it 😎
 ```
 
----
-
-## 📚 Topics Covered
-
-- **HTML Essentials** — Semantic tags, forms, accessibility
-- **CSS Mastery** — Flexbox, Grid, animations, responsive design
-- **JavaScript Fundamentals** — Variables, functions, async/await, DOM manipulation
-- **Web APIs** — Fetch, localStorage, events, promises
-- **Performance & Security** — Caching, CORS, XSS, HTTPS
-- **Version Control** — Git basics for collaborative development
+Double-click index.html or serve with any HTTP server. It just works. :-/
 
 ---
 
-## 🎯 How to Use
+## Topics Covered
 
-| Action | Result |
-|--------|--------|
-| Click a card | Flip to see the answer |
-| Click again | Flip back to the question |
-| ✅ Mark as known | Track mastery |
-| 🔄 Shuffle deck | Mix things up |
-| 📊 Check stats | See your progress |
-
----
-
-## 🚀 Advanced Tips
-
-### Pro Mode Activated:
-- **Set a timer** — Race against the clock (optional torture 😅)
-- **Focus on weak spots** — Filter by difficulty
-- **Create custom decks** — Add your own questions for exam prep
-- **Study groups** — Share your progress with classmates
+- **HTML** - Semantic markup, forms, accessibility standards
+- **CSS** - Flexbox, Grid, positioning, media queries, animations
+- **JavaScript** - Scope, closures, async/await, DOM API, events
+- **Web APIs** - Fetch, Promise, localStorage, JSON handling
+- **HTTP & Performance** - Status codes, caching, CORS, compression
+- **Version Control** - Git fundamentals, branching, merging
 
 ---
 
-## 💡 Why This Works
+## How It Works
 
-> **Science says:** Spaced repetition + active recall = 🧠 Memory locked in!
-
-Flash cards leverage the proven learning technique of **active recall** where your brain *retrieves* information instead of passively consuming it. Plus, the game format keeps you engaged (and not crying about web development 🤓).
-
----
-
-## 🛠️ Tech Stack
-
-- **HTML5** — Semantic structure
-- **CSS3** — Modern styling with animations
-- **Vanilla JavaScript** — No frameworks, just pure web magic ✨
-- **Local Storage** — Your progress, your rules
+1. Click card to reveal answer
+2. Click again to hide
+3. Mark as learned or skip
+4. Progress saved automatically
+5. Shuffle for random order
 
 ---
 
-## 🎓 Perfect For:
+## Tech Stack
 
-- 📖 Web Engineering course revision
-- 🏫 Pre-exam cramming sessions
-- 💼 Interview prep for junior web dev roles
-- 🧠 Refreshing rusty web skills
-- 👥 Study groups & competitive learning
-
----
-
-## 🤝 Contributing
-
-Found a typo? Wrong answer? Missing topic? **We want your help!**
-
-1. Fork this repo
-2. Add your flash cards or fix mistakes
-3. Submit a pull request
-4. Watch the knowledge grow! 🌱
+- HTML5 (semantic structure)
+- CSS3 (flexbox/grid + animations)
+- Vanilla JavaScript (DOM manipulation, event handling)
+- localStorage API (client-side persistence)
 
 ---
 
-## 📝 License
+## Why This Works
 
-Free to use for educational purposes. Share the knowledge! 🎓
-
----
-
-## 🎉 Let's Go!
-
-**Stop procrastinating. Start learning. Become a web engineering legend.** 
-
-Open `index.html` and let the quest begin! May your CSS be bug-free and your JavaScript be async-free (mostly). 
-
-```
-      _________________
-     /                 \
-    | Good luck, dev!   |
-    | You got this! 🚀 |
-     \_________________ /
-      V
-     /\_/\
-    ( o.o )
-     > ^ <
-    /|   |\
-   (_|   |_)
-```
+Active recall > passive reading. Your brain works harder to retrieve information, which strengthens memory formation. Spaced repetition reinforces long-term retention. Simple but effective. :-)
 
 ---
 
-**Happy Learning! Code on.** 💻✨
+## Use Cases
+
+- Course revision before exams
+- Interview prep for junior dev roles
+- Refreshing fundamentals
+- Group study sessions
+- Quick reference for forgotten concepts
+
+---
+
+## Contributing
+
+Found errors or have cards to add?
+
+1. Fork the repo
+2. Add/fix content
+3. Submit PR
+4. Help others learn
+
+---
+
+## License
+
+Free for educational use. :-)
+
+---
+
+## Let's Get Started
+
+Open index.html and start learning. May your JavaScript be async and your CSS be DRY. ^_^
